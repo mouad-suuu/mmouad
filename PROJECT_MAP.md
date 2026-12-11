@@ -12,8 +12,10 @@
 ```text
 portfolio/
 ├── app/
-│   ├── layout.tsx                              # Inter, JetBrains Mono & Cinzel fonts, metadata
+│   ├── layout.tsx                              # Inter, JetBrains Mono & Cinzel fonts, SEO metadata & Person JSON-LD
 │   ├── globals.css                             # Cavern palette & keyframe animations (prefers-reduced-motion aware)
+│   ├── robots.ts                               # Robots.txt directives pointing to mmouad.vercel.app sitemap
+│   ├── sitemap.ts                              # Canonical XML sitemap entry
 │   └── page.tsx                                # Top-level state (sound, ⌘K shell, certificate lightbox)
 ├── data/
 │   └── portfolio.ts                            # Canonical profile, experience, projects, certifications & stack
