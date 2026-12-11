@@ -2,63 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0e14;
+    color: #edf2f7;
+    color-scheme: dark;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+  body {
+    background-color: #0a0e14;
+    color: #edf2f7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(124, 196, 250, 0.25);
+    color: #edf2f7;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Infinite scrolling Dirtmouth cobblestone ground under The Knight */
+@keyframes groundScroll {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: -224px;
   }
 }
-/* width */
+
+@keyframes bgPropScroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.75);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -36px) scale(1.05);
+  }
+}
+
+@keyframes sporeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.6);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1);
+  }
+}
+
+@keyframes sparkPop {
+  0% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -16px) scale(0.3);
+  }
+}
+
+@keyframes fleurBreathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes moteDrift {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate(0px, 0px);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translate(8px, -12px);
+  }
+}
+
+.animate-ground-scroll {
+  animation: groundScroll 2.2s linear infinite;
+}
+
+.animate-bg-prop-scroll {
+  animation: bgPropScroll 14s linear infinite;
+}
+
+.animate-note-float {
+  animation: noteFloat 2.4s ease-out infinite;
+}
+
+.animate-spore-rise {
+  animation: sporeRise 1.7s ease-out infinite;
+}
+
+.animate-spark-pop {
+  animation: sparkPop 0.45s ease-out forwards;
+}
+
+.animate-fleur-breathe {
+  animation: fleurBreathe 5s ease-in-out infinite;
+}
+
+.animate-mote-drift {
+  animation: moteDrift 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ground-scroll,
+  .animate-bg-prop-scroll,
+  .animate-note-float,
+  .animate-spore-rise,
+  .animate-spark-pop,
+  .animate-mote-drift,
+  .animate-fleur-breathe {
+    animation: none;
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 6px;
+  height: 6px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #312e2e;
+  background: #0a0e14;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #085a6ea1;
-  border-radius: 14px;
-  width: 10px;
-  height: 10px;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #045851;
-}
-/* Up button */
-::-webkit-scrollbar-button:start {
-  background-color: #045851;
-}
-
-/* Down button */
-::-webkit-scrollbar-button:end {
-  background-color: #045851;
+  background: #1e293b;
 }
