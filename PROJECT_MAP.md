@@ -12,6 +12,9 @@
 ```text
 portfolio/
 ├── app/
+│   ├── icon.svg                                # Cinzel 'M' monogram + Lumafly gold spark vector favicon
+│   ├── icon.png                                # 192x192 PNG fallback favicon for Google Search & legacy browsers
+│   ├── apple-icon.png                          # 180x180 full-bleed Apple Touch icon
 │   ├── layout.tsx                              # Inter, JetBrains Mono & Cinzel fonts, SEO metadata & Person JSON-LD
 │   ├── globals.css                             # Cavern palette & keyframe animations (prefers-reduced-motion aware)
 │   ├── robots.ts                               # Robots.txt directives pointing to mmouad.vercel.app sitemap
